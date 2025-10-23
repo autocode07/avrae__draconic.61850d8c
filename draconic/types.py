@@ -57,7 +57,7 @@ def safe_list(config):
             self.__approx_len__ = approx_len_of(self)
 
         def append(self, obj):
-            if approx_len_of(self) + 1 > config.max_const_len:
+            if 1 + approx_len_of(self) > config.max_const_len:
                 _raise_in_context(IterableTooLong, "This list is too long")
             super().append(obj)
             self.__approx_len__ += 1
