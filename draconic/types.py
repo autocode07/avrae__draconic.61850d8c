@@ -186,7 +186,6 @@ def safe_dict(config):
                 _raise_in_context(IterableTooLong, "This dict is too large")
 
             super().update(other_dict, **kvs)
-            self.__approx_len__ += other_lens
 
         def __setitem__(self, key, value):
             other_len = approx_len_of(value)
