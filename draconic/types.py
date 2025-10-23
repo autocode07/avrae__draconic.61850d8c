@@ -267,20 +267,6 @@ def safe_str(config):
                 _raise_in_context(IterableTooLong, "This str is too large")
             return super().replace(old, new, maxsplit)
 
-        def rjust(self, width, *args):
-            if width > config.max_const_len:
-                _raise_in_context(IterableTooLong, "This str is too large")
-            return super().rjust(width, *args)
-
-        def translate(self, table):
-            # this is kind of a disgusting way to check the worst-case length
-            # and is an overestimate by a multiplicative factor of len(table)
-            # but it is certainly an overestimate
-            if approx_len_of(table) * len(self) > config.max_const_len:
-                _raise_in_context(IterableTooLong, "This str is too large")
-            table_proxy = TranslateTableProxy(self.__class__, table)
-            return super().translate(table_proxy)
-
         def zfill(self, width):
             if width > config.max_const_len:
                 _raise_in_context(IterableTooLong, "This str is too large")
