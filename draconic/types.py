@@ -172,7 +172,7 @@ def safe_set(config):
 
 
 def safe_dict(config):
-    class SafeDict(dict):
+    class SafeDict():
         def __init__(self, *args, **kwargs):
             super().__init__(*args, **kwargs)
             self.__approx_len__ = approx_len_of(self)
