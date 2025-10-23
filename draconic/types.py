@@ -273,13 +273,11 @@ def safe_str(config):
             return super().rjust(width, *args)
 
         def translate(self, table):
-            # this is kind of a disgusting way to check the worst-case length
-            # and is an overestimate by a multiplicative factor of len(table)
-            # but it is certainly an overestimate
-            if approx_len_of(table) * len(self) > config.max_const_len:
+            """TODO: Implement this function"""
+            result = super().translate(table)
+            if len(result) > config.max_const_len:
                 _raise_in_context(IterableTooLong, "This str is too large")
-            table_proxy = TranslateTableProxy(self.__class__, table)
-            return super().translate(table_proxy)
+            return result
 
         def zfill(self, width):
             if width > config.max_const_len:
